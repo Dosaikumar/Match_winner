@@ -1,6 +1,8 @@
 import { useState, useEffect, useRef } from 'react';
 import { Radio, RefreshCw, Zap, Play, Square } from 'lucide-react';
 
+const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+
 export default function Live() {
   const [loading, setLoading] = useState(false);
   const [data, setData] = useState(null);
@@ -33,7 +35,7 @@ export default function Live() {
       const rN = currentFormData.target_score - currentFormData.current_score;
       const rrr = oL > 0 ? (rN / oL).toFixed(2) : 0;
 
-      const response = await fetch('http://localhost:8000/live_prediction', {
+      const response = await fetch(`${API_BASE}/live_prediction`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -53,7 +55,7 @@ export default function Live() {
 
   const fetchLiveScoreAndPredict = async () => {
     try {
-      const res = await fetch('http://localhost:8000/current_score');
+      const res = await fetch(`${API_BASE}/current_score`);
       const liveScoreData = await res.json();
       setForm(liveScoreData);
       await fetchPrediction(liveScoreData);

@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react';
 import { Bot, Sword } from 'lucide-react';
 
+const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+
 export default function Home({ onPredict }) {
   const [teams, setTeams] = useState([]);
   const [venues, setVenues] = useState([]);
@@ -19,12 +21,12 @@ export default function Home({ onPredict }) {
 
   useEffect(() => {
     // Fetch mock teams and venues from backend
-    fetch('http://localhost:8000/teams')
+    fetch(`${API_BASE}/teams`)
       .then(res => res.json())
       .then(data => setTeams(data))
       .catch(err => console.error("Error fetching teams", err));
 
-    fetch('http://localhost:8000/venues')
+    fetch(`${API_BASE}/venues`)
       .then(res => res.json())
       .then(data => setVenues(data))
       .catch(err => console.error("Error fetching venues", err));
@@ -36,7 +38,7 @@ export default function Home({ onPredict }) {
 
   const handleLoadTonight = async () => {
     try {
-      const res = await fetch('http://localhost:8000/today_match');
+      const res = await fetch(`${API_BASE}/today_match`);
       const data = await res.json();
       setForm(prev => ({ ...prev, ...data }));
     } catch (err) {
@@ -49,7 +51,7 @@ export default function Home({ onPredict }) {
     setLoading(true);
     setError(null);
     try {
-      const response = await fetch('http://localhost:8000/predict_match', {
+      const response = await fetch(`${API_BASE}/predict_match`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
